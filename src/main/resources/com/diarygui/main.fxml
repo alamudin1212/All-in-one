@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.diarygui.controllers.MainController" styleClass="main-pane">
+    
+    <top>
+        <MenuBar>
+            <Menu text="File">
+                <MenuItem fx:id="newEntryMenuItem" text="New Entry" accelerator="Ctrl+N"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Import Entry"/>
+                <MenuItem text="Export Entry"/>
+                <SeparatorMenuItem/>
+                <MenuItem fx:id="exitMenuItem" text="Exit" accelerator="Ctrl+Q"/>
+            </Menu>
+            <Menu text="Edit">
+                <MenuItem text="Undo" accelerator="Ctrl+Z"/>
+                <MenuItem text="Redo" accelerator="Ctrl+Y"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Copy" accelerator="Ctrl+C"/>
+                <MenuItem text="Paste" accelerator="Ctrl+V"/>
+                <MenuItem text="Select All" accelerator="Ctrl+A"/>
+            </Menu>
+            <Menu text="Search">
+                <MenuItem fx:id="searchMenuItem" text="Search Entries" accelerator="Ctrl+F"/>
+                <MenuItem text="Advanced Search"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Today's Entries"/>
+                <MenuItem text="Favorite Entries"/>
+            </Menu>
+            <Menu text="View">
+                <MenuItem fx:id="themeMenuItem" text="Toggle Theme" accelerator="Ctrl+T"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Sort by Date"/>
+                <MenuItem text="Sort by Title"/>
+                <MenuItem text="Sort by Size"/>
+            </Menu>
+            <Menu text="Help">
+                <MenuItem fx:id="aboutMenuItem" text="About"/>
+                <MenuItem text="Keyboard Shortcuts"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    
+    <left>
+        <VBox styleClass="sidebar" spacing="10" prefWidth="250">
+            <padding>
+                <Insets top="15" right="10" bottom="15" left="15"/>
+            </padding>
+            
+            <Button fx:id="newEntryButton" text="➕ New Entry" styleClass="primary-button" maxWidth="Infinity"/>
+            
+            <TitledPane text="Navigation" expanded="true" collapsible="false">
+                <VBox spacing="5">
+                    <Button text="📚 All Entries" maxWidth="Infinity" styleClass="secondary-button"/>
+                    <Button text="📅 Today" maxWidth="Infinity" styleClass="secondary-button"/>
+                    <Button text="⭐ Favorites" maxWidth="Infinity" styleClass="secondary-button"/>
+                    <Button text="🏷️ Tags" maxWidth="Infinity" styleClass="secondary-button"/>
+                </VBox>
+            </TitledPane>
+            
+            <Button fx:id="searchButton" text="🔍 Search" styleClass="secondary-button" maxWidth="Infinity"/>
+            
+            <TitledPane text="Statistics" expanded="true" collapsible="false">
+                <VBox spacing="5">
+                    <Label fx:id="entryCountLabel" text="Entries: 0" styleClass="stats-label"/>
+                    <Label fx:id="wordCountLabel" text="Words: 0" styleClass="stats-label"/>
+                    <Separator/>
+                    <Label text="Storage:" styleClass="stats-label"/>
+                    <ProgressBar prefWidth="Infinity" progress="0.1"/>
+                </VBox>
+            </TitledPane>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <Button fx:id="themeToggleButton" text="☀️ Theme" styleClass="theme-toggle-button" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Diary Entries" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ComboBox promptText="Sort by:" prefWidth="150">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Date (Newest)"/>
+                            <String fx:value="Date (Oldest)"/>
+                            <String fx:value="Title (A-Z)"/>
+                            <String fx:value="Title (Z-A)"/>
+                            <String fx:value="Size (Largest)"/>
+                            <String fx:value="Size (Smallest)"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </HBox>
+            
+            <ListView fx:id="entriesListView" VBox.vgrow="ALWAYS" styleClass="entries-list"/>
+        </VBox>
+    </center>
+    
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f5f5f5; -fx-border-color: #e0e0e0; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets top="8" right="15" bottom="8" left="15"/>
+            </padding>
+            
+            <ProgressBar fx:id="progressBar" prefWidth="200" visible="false"/>
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="© 2024 Personal Diary Manager" styleClass="status-label"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>
